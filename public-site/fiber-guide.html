@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="A searchable, source-linked guide to common clothing fibers, their tradeoffs, and what a label can tell you.">
+  <title>Fabric &amp; Fiber Guide | Threadwise</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fiber-guide.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Threadwise navigation">
+      <a class="brand" href="index.html" aria-label="Threadwise home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 5c8 0 8 22 16 22M24 5C16 5 16 27 8 27M5 11h22M5 21h22"/></svg></span>
+        <span class="brand-name">threadwise<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">THE MATERIALS DESK</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item" href="index.html#analyze"><span class="nav-icon" aria-hidden="true">◉</span> Try the label demo</a>
+        <a class="nav-item" href="index.html#report"><span class="nav-icon" aria-hidden="true">▤</span> Sample buyer brief</a>
+        <a class="nav-item active" href="fiber-guide.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌕</span> Fabric &amp; Fiber Guide</a>
+        <a class="nav-item" href="buyer-guide.html"><span class="nav-icon" aria-hidden="true">⟡</span> Cotton tee guide</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark" aria-hidden="true">✳</span><p><b>Good clothes deserve<br>good questions.</b><br>Start with what the label says.</p></div>
+      <div class="profile-button"><span class="avatar" aria-hidden="true">T</span><span class="profile-copy"><b>Threadwise guide</b><small>No account needed</small></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><a href="index.html">The Materials Desk</a><span class="crumb-slash">/</span><b>Fabric &amp; Fiber Guide</b></div>
+        <div class="topbar-actions"><span class="status-pill"><span></span> Static reference</span><a class="help-button" href="index.html#about">About</a></div>
+      </header>
+      <div class="fiber-page page-wrap">
+        <header class="fiber-hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A SHOPPER’S REFERENCE <span class="eyebrow-line"></span></div>
+          <h1>Fabric &amp; Fiber<br><em>Guide</em></h1>
+          <p>Look up common clothing fibers, compare their everyday tradeoffs, and see what the label leaves unanswered.</p>
+        </header>
+
+        <section class="fiber-primer" aria-labelledby="fiber-primer-heading">
+          <div class="primer-mark" aria-hidden="true">⌁</div>
+          <div>
+            <h2 id="fiber-primer-heading">Fiber is the ingredient. Structure is the build.</h2>
+            <p><strong>Fiber</strong> names the material (cotton, wool, polyester). <strong>Yarn</strong> is made by twisting or arranging fibers. <strong>Fabric structure</strong> describes how yarns or filaments are assembled—for example, jersey is a knit and twill is a weave. A cotton jersey and a polyester twill can behave very differently. Weight, yarn, structure, dye, finish, seams, and care all matter.</p>
+            <p class="primer-label"><strong>What a fiber label can do:</strong> In the U.S., most covered textile labels list generic fiber names and percentages by weight. That composition does not by itself identify a fabric’s knit or weave, growing or feedstock source, processing chemistry, finish, or product-level environmental footprint. <a href="https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts" target="_blank" rel="noopener noreferrer">FTC: textile and wool labeling guide<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+        </section>
+
+        <section class="fiber-browser" aria-labelledby="fiber-list-heading">
+          <div class="browser-heading">
+            <div><span class="step-label">01 <i></i> BROWSE THE MATERIALS</span><h2 id="fiber-list-heading">Find a fiber</h2></div>
+            <p>General tendencies, not guarantees for a particular garment.</p>
+          </div>
+          <div class="fiber-controls">
+            <label class="fiber-search-label" for="fiber-search">Search by fiber, use, or tradeoff</label>
+            <div class="fiber-search-wrap"><span aria-hidden="true">⌕</span><input id="fiber-search" type="search" placeholder="Try “pilling”, “rain shell”, or “rayon”" autocomplete="off"><button id="clear-search" type="button" hidden>Clear</button></div>
+            <fieldset class="category-filters">
+              <legend>Filter by fiber family</legend>
+              <div class="filter-list" id="filter-list"></div>
+            </fieldset>
+          </div>
+          <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+          <div class="fiber-grid" id="fiber-grid"></div>
+          <p class="empty-state" id="empty-state" hidden>No entries match that search. Try a different word or select “All fibers.”</p>
+        </section>
+
+        <section class="source-note" aria-labelledby="source-note-heading">
+          <span aria-hidden="true">✳</span>
+          <div><h2 id="source-note-heading">Read claims in context</h2><p>Fiber performance and environmental effects vary by farm or feedstock, spinning and fabric-making, dyeing, finishing, garment construction, use, and end-of-life route. The linked sources describe general material properties or sector-level patterns; they do not verify any specific product.</p></div>
+        </section>
+        <footer class="page-footer"><span>THREADWISE <span class="footer-dot">✳</span> A clearer way to get dressed.</span><span><a href="index.html">Back to the label demo</a></span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="fiber-guide.js"></script>
+</body>
+</html>

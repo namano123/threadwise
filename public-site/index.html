@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f5f0" />
+  <title>Threadwise — fabric, made clear</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="photo-upload.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Threadwise home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5c8 0 8 22 16 22M24 5C16 5 16 27 8 27M5 11h22M5 21h22"/></svg></span>
+        <span class="brand-name">threadwise<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">THE MATERIALS DESK</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#analyze"><span class="nav-icon">◉</span> Try the label demo <span class="nav-shortcut">⌘ K</span></a>
+        <a class="nav-item" href="#report"><span class="nav-icon">▤</span> Sample buyer brief</a>
+        <a class="nav-item" href="fiber-guide.html"><span class="nav-icon">⌕</span> Fabric &amp; Fiber Guide</a>
+        <a class="nav-item" href="buyer-guide.html"><span class="nav-icon">⟡</span> Cotton tee guide</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-top"><span>SAMPLE LABELS</span><button class="icon-button tiny" aria-label="More options">···</button></div>
+      <div id="recent-list" class="recent-list">
+        <button class="recent-item selected"><span class="recent-dot sage"></span><span><b>Everyday cotton tee</b><small>Today · 2 min ago</small></span></button>
+        <button class="recent-item"><span class="recent-dot orange"></span><span><b>Cloud-knit cardigan</b><small>Yesterday</small></span></button>
+        <button class="recent-item"><span class="recent-dot blue"></span><span><b>Trail shell jacket</b><small>Nov 28</small></span></button>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark">✳</span><p><b>Good clothes deserve<br>good questions.</b><br>Start with what the label says.</p></div>
+      <div class="profile-button"><span class="avatar">T</span><span class="profile-copy"><b>Threadwise demo</b><small>No account needed</small></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b>New analysis</b></div>
+        <div class="topbar-actions"><span class="status-pill"><span></span> Runs in your browser</span><a class="help-button" href="#about">About</a></div>
+      </header>
+      <div class="page-wrap">
+        <section class="hero" id="analyze">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE MATERIALS DESK <span class="eyebrow-line"></span></div>
+            <h1>What’s it <em>really</em><br>made of?</h1>
+            <p>Try a clothing label. This lightweight demo turns a fibre list into a useful starting point, right in your browser.</p>
+          </div>
+          <div class="hero-illustration" aria-hidden="true"><div class="fabric-orbit orbit-a"></div><div class="fabric-orbit orbit-b"></div><div class="swatch"><div class="swatch-weave"></div></div><div class="thread thread-one"></div><div class="thread thread-two"></div><span class="sparkle sparkle-a">✳</span><span class="sparkle sparkle-b">✳</span></div>
+        </section>
+
+        <section class="work-grid">
+          <div class="input-card card" id="input-card">
+            <div class="card-heading"><div><span class="step-label">01 <i></i> YOUR INPUT</span><h2>Start with the label</h2></div><span class="private-label"><span>◈</span> Nothing is uploaded</span></div>
+            <div class="input-tabs" role="group" aria-label="Composition input method"><button class="tab active" id="paste-tab" type="button" aria-pressed="true" data-tab="paste">Paste composition</button><button class="tab" id="photo-tab" type="button" aria-pressed="false" data-tab="photo">Use a photo</button></div>
+            <div id="photo-panel" class="photo-panel" role="region" aria-label="Photo label reading" hidden>
+              <p class="photo-intro">Choose a clear photo of the fiber-content label, or take one with your camera. OCR runs in this browser. Your image is not uploaded or saved.</p>
+              <div class="photo-actions"><button id="choose-photo" class="secondary-button" type="button">Choose a photo</button><button id="take-photo" class="secondary-button" type="button">Take a photo</button></div>
+              <input id="photo-file" class="visually-hidden" type="file" accept="image/*" tabindex="-1" aria-label="Choose a label photo">
+              <input id="camera-file" class="visually-hidden" type="file" accept="image/*" capture="environment" tabindex="-1" aria-label="Take a label photo">
+              <figure id="photo-preview-wrap" class="photo-preview-wrap" hidden><img id="photo-preview" alt="Preview of the selected clothing label photo"><figcaption><span id="photo-filename"></span><button id="remove-photo" type="button" class="text-button">Remove photo</button></figcaption></figure>
+              <p id="photo-status" class="photo-status" role="status" aria-live="polite">The photo stays on this device. OCR needs an internet connection to load its browser engine the first time.</p>
+              <details id="ocr-text-details" class="ocr-text-details" hidden><summary>Show text read from the label</summary><pre id="ocr-text"></pre></details>
+            </div>
+            <label class="field-label" for="composition">FABRIC COMPOSITION <span>as listed on the tag</span></label>
+            <div class="textarea-wrap"><textarea id="composition" rows="3" placeholder="e.g. 80% cotton, 20% recycled polyester">100% cotton</textarea><span class="textarea-glyph">Aa</span></div>
+            <div id="photo-confirmation" class="photo-confirmation" hidden><p id="photo-confirmation-message">Review the fiber names and percentages. OCR can misread either one.</p><button id="confirm-photo-composition" class="secondary-button" type="button">Confirm composition</button></div>
+            <div class="input-row">
+              <div class="field-group"><label class="field-label" for="garment">WHAT IS IT?</label><div class="select-wrap"><select id="garment"><option value="tshirt">Everyday T-shirt</option><option value="sweater">Sweater / knitwear</option><option value="jeans">Jeans / denim</option><option value="jacket">Jacket / outerwear</option><option value="dress">Dress / woven top</option><option value="other">Other garment</option></select><span>⌄</span></div></div>
+              <div class="field-group"><label class="field-label" for="context">ANYTHING ELSE? <span>optional</span></label><input id="context" type="text" placeholder="Brand, price, or what you’re curious about" /></div>
+            </div>
+            <div class="form-footer"><span class="privacy-copy"><span>⌑</span> Processed locally in this page</span><button id="analyze-btn" class="primary-button"><span>Build a sample brief</span><span class="button-arrow">↗</span></button></div>
+          </div>
+          <aside class="team-card card" id="team">
+            <div class="team-card-head"><div><span class="step-label">02 <i></i> HOW IT WORKS</span><h2>A useful first read.</h2></div><span class="team-live"><span></span> Local demo</span></div>
+            <p class="team-intro">Explore the questions a careful materials review asks. This page uses a small built-in reference set; it does not call an AI service or research a brand.</p>
+            <div class="agent-list">
+              <div class="agent"><span class="agent-avatar avatar-fiber">⌁</span><div><b>Composition</b><small>What the fibre list supports</small></div><span class="agent-check">✓</span></div>
+              <div class="agent"><span class="agent-avatar avatar-earth">✳</span><div><b>Evidence</b><small>What sourcing claims need</small></div><span class="agent-check">✓</span></div>
+              <div class="agent"><span class="agent-avatar avatar-care">⌂</span><div><b>Care &amp; wear</b><small>General guidance, label first</small></div><span class="agent-check">✓</span></div>
+              <div class="agent"><span class="agent-avatar avatar-wear">◌</span><div><b>Buyer questions</b><small>What to check before buying</small></div><span class="agent-check">✓</span></div>
+            </div>
+            <div class="boss-note"><span class="boss-avatar">T</span><p><b>Evidence before verdicts.</b><br>Composition alone can't tell the whole story.</p></div>
+          </aside>
+        </section>
+
+        <section class="report card" id="report">
+          <div class="report-head"><div><span class="step-label">03 <i></i> THE BUYER BRIEF <span class="demo-tag">SAMPLE REPORT</span></span><h2>Everyday cotton tee</h2><p class="report-subtitle">100% cotton <span>·</span> Everyday T-shirt <span>·</span> An honest read on what the label can tell you</p></div><div class="report-actions"><a class="guide-link" href="buyer-guide.html">Full buyer guide ↗</a><button class="share-button" id="copy-btn">↗ <span>Copy brief</span></button></div></div>
+          <div class="report-summary"><div class="summary-icon">✳</div><p><b>The short version</b><br>Cotton is a familiar plant-derived fibre that many people find comfortable. How long this tee lasts depends on its fabric weight, structure, and stitching as well as the fibre. The label doesn’t tell us where the cotton came from or how it was grown.</p></div>
+          <div class="score-grid">
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-wear">◌</span><span class="score-rating rating-mid">DEPENDS</span></div><h3>Everyday wear</h3><p>Many people find cotton comfortable. Feel, airflow, and shape retention depend on fabric construction and finishing.</p><div class="score-meter"><span class="meter-fill fill-70"></span></div><span class="score-caption">Check the actual fabric</span></article>
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-life">⟳</span><span class="score-rating rating-mid">IT DEPENDS</span></div><h3>How long will it last?</h3><p>Fibre alone can’t predict lifespan. Look for a dense knit, reinforced seams, and a fabric that isn’t see-through.</p><div class="score-meter"><span class="meter-fill fill-55"></span></div><span class="score-caption">Construction matters most</span></article>
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-earth">✳</span><span class="score-rating rating-mid">UNKNOWN</span></div><h3>Planet impact</h3><p>The label gives no growing, processing, origin, or certification details. Ask for traceable sourcing evidence.</p><div class="score-meter"><span class="meter-fill fill-48"></span></div><span class="score-caption">Ask about sourcing</span></article>
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-care">⌂</span><span class="score-rating rating-mid">LABEL FIRST</span></div><h3>Care &amp; repair</h3><p>Follow the garment's care label. For compatible cotton garments, gentler handling may reduce wear; mend small flaws early.</p><div class="score-meter"><span class="meter-fill fill-82"></span></div><span class="score-caption">Care depends on construction</span></article>
+          </div>
+          <div class="report-bottom"><div class="ask-next"><span>✳</span><div><b>A good question to ask the brand</b><p>“What is the fabric weight, and can you share where this cotton was sourced?”</p></div></div><div class="report-meta"><span>LOCAL DEMO</span><div class="mini-avatars"><span>⌁</span><span>◌</span><span>✳</span><span>⌂</span></div><small>Built into this page</small></div></div>
+            <div class="disclaimer">Sample guidance only. This local demo does not verify a product, brand, or claim. <a href="buyer-guide.html">Read the reviewed cotton tee guide ↗</a></div>
+        </section>
+        <footer class="page-footer" id="about"><span>THREADWISE <span class="footer-dot">✳</span> A clearer way to get dressed.</span><span>No sign-in or server required.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

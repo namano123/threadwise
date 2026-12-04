@@ -1,0 +1,4 @@
+# Base is intentionally unset so the repository root is used.
+# Command is intentionally unset for this static HTML/CSS/JS site.
+[build]
+publish = "public-site"

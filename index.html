@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f5f0" />
+  <title>Threadwise — fabric, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Threadwise home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5c8 0 8 22 16 22M24 5C16 5 16 27 8 27M5 11h22M5 21h22"/></svg></span>
+        <span class="brand-name">threadwise<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">YOUR WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#analyze"><span class="nav-icon">◉</span> New analysis <span class="nav-shortcut">⌘ K</span></a>
+        <a class="nav-item" href="#recent"><span class="nav-icon">▤</span> Analysis library <span class="nav-count">03</span></a>
+        <a class="nav-item" href="#team"><span class="nav-icon">⟡</span> Your team</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-top"><span>RECENT ANALYSES</span><button class="icon-button tiny" aria-label="More options">···</button></div>
+      <div id="recent-list" class="recent-list">
+        <button class="recent-item selected"><span class="recent-dot sage"></span><span><b>Everyday cotton tee</b><small>Today · 2 min ago</small></span></button>
+        <button class="recent-item"><span class="recent-dot orange"></span><span><b>Cloud-knit cardigan</b><small>Yesterday</small></span></button>
+        <button class="recent-item"><span class="recent-dot blue"></span><span><b>Trail shell jacket</b><small>Nov 28</small></span></button>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark">✳</span><p><b>Good clothes deserve<br>good questions.</b><br>We make the answers easier.</p></div>
+      <button class="profile-button"><span class="avatar">N</span><span class="profile-copy"><b>Natalie Amano</b><small>Founder workspace</small></span><span class="profile-menu">⌄</span></button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b>New analysis</b></div>
+        <div class="topbar-actions"><span class="status-pill"><span></span> All systems ready</span><button class="help-button" aria-label="Help">? <span>Help</span></button></div>
+      </header>
+      <div class="page-wrap">
+        <section class="hero" id="analyze">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE MATERIALS DESK <span class="eyebrow-line"></span></div>
+            <h1>What’s it <em>really</em><br>made of?</h1>
+            <p>Drop in a clothing label. Your team of material specialists will translate the fine print into the things that matter.</p>
+          </div>
+          <div class="hero-illustration" aria-hidden="true"><div class="fabric-orbit orbit-a"></div><div class="fabric-orbit orbit-b"></div><div class="swatch"><div class="swatch-weave"></div></div><div class="thread thread-one"></div><div class="thread thread-two"></div><span class="sparkle sparkle-a">✳</span><span class="sparkle sparkle-b">✳</span></div>
+        </section>
+
+        <section class="work-grid">
+          <div class="input-card card" id="input-card">
+            <div class="card-heading"><div><span class="step-label">01 <i></i> YOUR INPUT</span><h2>Start with the label</h2></div><span class="private-label"><span>◈</span> Private by default</span></div>
+            <div class="input-tabs"><button class="tab active" data-tab="paste">Paste composition</button><button class="tab" data-tab="photo">Use a photo <span class="soon-tag">SOON</span></button></div>
+            <label class="field-label" for="composition">FABRIC COMPOSITION <span>as listed on the tag</span></label>
+            <div class="textarea-wrap"><textarea id="composition" rows="3" placeholder="e.g. 80% cotton, 20% recycled polyester">100% cotton</textarea><span class="textarea-glyph">Aa</span></div>
+            <div class="input-row">
+              <div class="field-group"><label class="field-label" for="garment">WHAT IS IT?</label><div class="select-wrap"><select id="garment"><option value="tshirt">Everyday T-shirt</option><option value="sweater">Sweater / knitwear</option><option value="jeans">Jeans / denim</option><option value="jacket">Jacket / outerwear</option><option value="dress">Dress / woven top</option><option value="other">Other garment</option></select><span>⌄</span></div></div>
+              <div class="field-group"><label class="field-label" for="context">ANYTHING ELSE? <span>optional</span></label><input id="context" type="text" placeholder="Brand, price, or what you’re curious about" /></div>
+            </div>
+            <div class="form-footer"><span class="privacy-copy"><span>⌑</span> Your details stay in this workspace</span><button id="analyze-btn" class="primary-button"><span>Ask the team</span><span class="button-arrow">↗</span></button></div>
+          </div>
+          <aside class="team-card card" id="team">
+            <div class="team-card-head"><div><span class="step-label">02 <i></i> YOUR TEAM</span><h2>Small team. Deep expertise.</h2></div><span class="team-live"><span></span> 4 specialists</span></div>
+            <p class="team-intro">Each specialist looks at a different part of the story. I bring their findings together.</p>
+            <div class="agent-list">
+              <div class="agent"><span class="agent-avatar avatar-fiber">⌁</span><div><b>Textile Scientist</b><small>Structure, performance &amp; wear</small></div><span class="agent-check">✓</span></div>
+              <div class="agent"><span class="agent-avatar avatar-earth">✳</span><div><b>Sustainability Auditor</b><small>Sourcing, claims &amp; end of life</small></div><span class="agent-check">✓</span></div>
+              <div class="agent"><span class="agent-avatar avatar-care">⌂</span><div><b>Care &amp; Longevity</b><small>Care that protects the blend</small></div><span class="agent-check">✓</span></div>
+              <div class="agent"><span class="agent-avatar avatar-wear">◌</span><div><b>Consumer Editor</b><small>Clear verdict, contradictions flagged</small></div><span class="agent-check">✓</span></div>
+            </div>
+            <div class="boss-note"><span class="boss-avatar">N</span><p><b>Then I make it make sense.</b><br>No jargon, no greenwashing. Just the useful bits.</p></div>
+          </aside>
+        </section>
+
+        <section class="report card" id="report">
+          <div class="report-head"><div><span class="step-label">03 <i></i> THE BUYER BRIEF <span class="demo-tag">SAMPLE REPORT</span></span><h2>Everyday cotton tee</h2><p class="report-subtitle">100% cotton <span>·</span> Everyday T-shirt <span>·</span> An honest read on what the label can tell you</p></div><div class="report-actions"><a class="guide-link" href="final-buyer-guide.md" target="_blank">Full buyer guide ↗</a><button class="share-button" id="copy-btn">↗ <span>Copy brief</span></button></div></div>
+          <div class="report-summary"><div class="summary-icon">✳</div><p><b>The short version</b><br>Cotton is a familiar, breathable natural fibre that can feel great against your skin. How long this tee lasts depends more on the fabric weight, knitting, and stitching than the fibre name alone. The label doesn’t tell us where the cotton came from or how it was grown.</p></div>
+          <div class="score-grid">
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-wear">◌</span><span class="score-rating rating-good">GOOD BET</span></div><h3>Everyday wear</h3><p>Comfortable and breathable. Cotton jersey can soften with washing, but may shrink or lose shape in hot cycles.</p><div class="score-meter"><span class="meter-fill fill-70"></span></div><span class="score-caption">Solid everyday choice</span></article>
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-life">⟳</span><span class="score-rating rating-mid">IT DEPENDS</span></div><h3>How long will it last?</h3><p>Fibre alone can’t predict lifespan. Look for a dense knit, reinforced seams, and a fabric that isn’t see-through.</p><div class="score-meter"><span class="meter-fill fill-55"></span></div><span class="score-caption">Construction matters most</span></article>
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-earth">✳</span><span class="score-rating rating-mid">MIXED PICTURE</span></div><h3>Planet impact</h3><p>Cotton is renewable and biodegradable, but conventional growing can use substantial water and pesticides. Origin is unknown.</p><div class="score-meter"><span class="meter-fill fill-48"></span></div><span class="score-caption">Ask about sourcing</span></article>
+            <article class="score-card"><div class="score-top"><span class="score-icon icon-care">⌂</span><span class="score-rating rating-good">LOW FUSS</span></div><h3>Care & repair</h3><p>Wash cool and air dry to reduce wear and energy use. Easy to mend, and widely accepted in textile recycling streams.</p><div class="score-meter"><span class="meter-fill fill-82"></span></div><span class="score-caption">Easy to keep in rotation</span></article>
+          </div>
+          <div class="report-bottom"><div class="ask-next"><span>✳</span><div><b>A good question to ask the brand</b><p>“What’s the fabric weight (GSM), and is the cotton certified organic or recycled?”</p></div></div><div class="report-meta"><span>TEAM REVIEWED</span><div class="mini-avatars"><span>⌁</span><span>◌</span><span>✳</span><span>⌂</span></div><small>4 specialists · 2 min</small></div></div>
+            <div class="disclaimer">Prototype workflow: role prompts are in <code>roles/</code>; specialist notes are in <code>notes/</code>. Live AI and brand research are not connected yet. <a href="final-buyer-guide.md" target="_blank">Read the sample buyer guide ↗</a></div>
+        </section>
+        <footer class="page-footer"><span>THREADWISE <span class="footer-dot">✳</span> A clearer way to get dressed.</span><span>Built for curious closets. <a href="#">Our principles</a></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
